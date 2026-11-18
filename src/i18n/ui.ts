@@ -71,6 +71,7 @@ export const ui = {
     'footer.credit':
       'PolyTrack is created by Kodub. This site is an unofficial fan-made mirror and is not affiliated with or endorsed by Kodub.',
     'footer.official': 'Official release:',
+    'footer.moreGames': 'More games at CoolGamesSpot',
     'footer.builtWith': 'Built with Astro',
 
     'notFound.title': 'Page not found',
@@ -136,6 +137,7 @@ export const ui = {
     'footer.credit':
       'PolyTrack es un juego creado por Kodub. Este sitio es un espejo no oficial hecho por fans y no está afiliado ni respaldado por Kodub.',
     'footer.official': 'Versión oficial:',
+    'footer.moreGames': 'Más juegos en CoolGamesSpot',
     'footer.builtWith': 'Hecho con Astro',
 
     'notFound.title': 'Página no encontrada',
