@@ -1,0 +1,48 @@
+---
+import { getLocalizedGame, type GameEntry } from '../../data/games';
+import { getLangFromUrl, localizedHref } from '../../i18n/utils';
+import GameCover from './GameCover.astro';
+
+interface Props {
+  game: GameEntry;
+}
+
+const { game } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const copy = getLocalizedGame(game, lang);
+---
+
+<a
+  href={localizedHref(lang, `/games/${game.slug}/`)}
+  class="card group flex flex-col overflow-hidden transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--border-hover)] hover:shadow-[0_18px_40px_-20px_rgb(77_120_255_/_0.5)]"
+>
+  <div class="relative aspect-[16/10] w-full overflow-hidden">
+    <GameCover game={game} />
+    <div
+      class="absolute inset-0 flex items-center justify-center bg-[#060912]/40 opacity-0 transition-opacity duration-200 group-hover:opacity-100"
+      aria-hidden="true"
+    >
+      <div
+        class="flex h-12 w-12 items-center justify-center rounded-full bg-[var(--accent)] text-[#1a1103] shadow-[0_8px_24px_rgb(255_154_46_/_0.65)]"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <polygon points="7 4 20 12 7 20 7 4"></polygon>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="flex flex-1 flex-col gap-1.5 p-4">
+    <div class="flex items-center justify-between gap-2 text-xs font-semibold">
+      <span style={`color: ${game.accent};`}>{copy.badge}</span>
+      <span class="text-[var(--text-tertiary)]">{copy.players}</span>
+    </div>
+    <h3
+      class="font-display text-base font-bold tracking-tight text-[var(--text-primary)] group-hover:text-[var(--color-primary-300)]"
+    >
+      {game.title}
+    </h3>
+    <p class="line-clamp-2 text-xs leading-relaxed text-[var(--text-secondary)]">
+      {copy.tagline}
+    </p>
+  </div>
+</a>

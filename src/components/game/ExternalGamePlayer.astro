@@ -1,0 +1,265 @@
+---
+/**
+ * ExternalGamePlayer.astro — iframe player with Favorite, Reload, Theater Mode,
+ * Fullscreen, Share, and Open-in-New-Tab controls for similar racing games.
+ */
+import { getLocalizedGame, type GameEntry } from '../../data/games';
+import { getLangFromUrl, useTranslations } from '../../i18n/utils';
+
+interface Props {
+  game: GameEntry;
+}
+
+const { game } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const copy = getLocalizedGame(game, lang);
+---
+
+<section
+  class="player-shell overflow-hidden rounded-2xl border border-[var(--border-hover)] bg-[#05070f] shadow-[0_0_0_1px_rgb(255_255_255_/_0.04),0_40px_80px_-40px_rgb(77_120_255_/_0.55)]"
+  id="ext-game-stage"
+  data-slug={game.slug}
+>
+  <div class="relative aspect-video w-full bg-[#05070f] sm:aspect-video" id="ext-frame-wrap">
+    <iframe
+      id="ext-game-iframe"
+      src={game.embedUrl}
+      title={`${game.title} — Play Online`}
+      loading="eager"
+      allow="autoplay; fullscreen; gamepad; clipboard-write"
+      allowfullscreen
+      referrerpolicy="no-referrer-when-downgrade"
+      class="block h-full w-full border-0"
+    ></iframe>
+  </div>
+
+  <div
+    class="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border)] bg-[var(--bg-secondary)] px-4 py-3"
+  >
+    <div class="flex flex-wrap items-center gap-2 text-xs">
+      <span
+        class="chip !border-transparent font-semibold"
+        style={`background: color-mix(in srgb, ${game.accent} 16%, transparent); color: ${game.accent};`}
+      >
+        {copy.badge}
+      </span>
+      <span class="chip">{copy.players}</span>
+      <span class="chip">★ {game.rating} · {game.plays} {t('games.plays')}</span>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2">
+      <button
+        type="button"
+        class="btn-secondary !px-3 !py-1.5 !text-xs"
+        id="ext-btn-like"
+        aria-pressed="false"
+        data-fav-label={t('games.favorite')}
+        data-faved-label={t('games.favorited')}
+      >
+        <svg
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+        >
+          <path
+            d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"
+          ></path>
+        </svg>
+        <span id="ext-like-label">{t('games.favorite')}</span>
+      </button>
+
+      <button type="button" class="btn-secondary !px-3 !py-1.5 !text-xs" id="ext-btn-reload">
+        <svg
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+        >
+          <polyline points="23 4 23 10 17 10"></polyline>
+          <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+        </svg>
+        <span>{t('game.reload')}</span>
+      </button>
+
+      <button
+        type="button"
+        class="btn-secondary !px-3 !py-1.5 !text-xs"
+        id="ext-btn-theater"
+        aria-pressed="false"
+        data-enter-label={t('games.theater')}
+        data-exit-label={t('games.exitTheater')}
+      >
+        <svg
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+        >
+          <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+          <path d="M7 15h10"></path>
+        </svg>
+        <span id="ext-theater-label">{t('games.theater')}</span>
+      </button>
+
+      <button
+        type="button"
+        class="btn-primary !px-3.5 !py-1.5 !text-xs"
+        id="ext-btn-fullscreen"
+      >
+        <svg
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.2"
+          aria-hidden="true"
+        >
+          <polyline points="15 3 21 3 21 9"></polyline>
+          <polyline points="9 21 3 21 3 15"></polyline>
+          <line x1="21" y1="3" x2="14" y2="10"></line>
+          <line x1="3" y1="21" x2="10" y2="14"></line>
+        </svg>
+        <span>{t('game.fullscreen')}</span>
+      </button>
+
+      <button
+        type="button"
+        class="btn-secondary !px-3 !py-1.5 !text-xs"
+        id="ext-btn-share"
+        data-share-label={t('games.share')}
+        data-copied-label={t('games.copied')}
+      >
+        <svg
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+        >
+          <circle cx="18" cy="5" r="3"></circle>
+          <circle cx="6" cy="12" r="3"></circle>
+          <circle cx="18" cy="19" r="3"></circle>
+          <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+          <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+        </svg>
+        <span id="ext-share-label">{t('games.share')}</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<style>
+  .player-shell.is-theater {
+    position: fixed;
+    inset: 16px;
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+    border-color: var(--accent);
+  }
+
+  .player-shell.is-theater #ext-frame-wrap {
+    flex: 1 1 auto;
+    aspect-ratio: auto;
+  }
+
+  #ext-btn-like[aria-pressed='true'],
+  #ext-btn-theater[aria-pressed='true'] {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+</style>
+
+<script>
+  const stage = document.getElementById('ext-game-stage');
+  const frameWrap = document.getElementById('ext-frame-wrap');
+  const iframe = document.getElementById('ext-game-iframe') as HTMLIFrameElement | null;
+  const btnFullscreen = document.getElementById('ext-btn-fullscreen');
+  const btnTheater = document.getElementById('ext-btn-theater');
+  const theaterLabel = document.getElementById('ext-theater-label');
+  const btnReload = document.getElementById('ext-btn-reload');
+  const btnShare = document.getElementById('ext-btn-share');
+  const shareLabel = document.getElementById('ext-share-label');
+  const btnLike = document.getElementById('ext-btn-like');
+  const likeLabel = document.getElementById('ext-like-label');
+
+  const slug = stage?.getAttribute('data-slug') || 'game';
+  const favKey = `polytrack_fav_${slug}`;
+
+  const syncFav = () => {
+    const isFav = localStorage.getItem(favKey) === '1';
+    if (btnLike && likeLabel) {
+      btnLike.setAttribute('aria-pressed', isFav ? 'true' : 'false');
+      likeLabel.textContent = isFav
+        ? btnLike.getAttribute('data-faved-label') || 'Favorited'
+        : btnLike.getAttribute('data-fav-label') || 'Favorite';
+    }
+  };
+  syncFav();
+
+  btnLike?.addEventListener('click', () => {
+    const next = localStorage.getItem(favKey) !== '1';
+    localStorage.setItem(favKey, next ? '1' : '0');
+    syncFav();
+  });
+
+  btnReload?.addEventListener('click', () => {
+    if (iframe) {
+      const currentSrc = iframe.src;
+      iframe.src = currentSrc;
+    }
+  });
+
+  btnTheater?.addEventListener('click', () => {
+    if (!stage || !btnTheater || !theaterLabel) return;
+    const active = stage.classList.toggle('is-theater');
+    btnTheater.setAttribute('aria-pressed', active ? 'true' : 'false');
+    theaterLabel.textContent = active
+      ? btnTheater.getAttribute('data-exit-label') || 'Exit Theater'
+      : btnTheater.getAttribute('data-enter-label') || 'Theater';
+  });
+
+  btnFullscreen?.addEventListener('click', async () => {
+    const target = frameWrap || iframe;
+    if (!target) return;
+    try {
+      if (!document.fullscreenElement) {
+        await target.requestFullscreen();
+      } else {
+        await document.exitFullscreen();
+      }
+    } catch {
+      /* Fullscreen may be denied by browser policy */
+    }
+  });
+
+  btnShare?.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      if (shareLabel) {
+        const defaultLabel = btnShare.getAttribute('data-share-label') || 'Share';
+        const copiedLabel = btnShare.getAttribute('data-copied-label') || 'Copied!';
+        shareLabel.textContent = copiedLabel;
+        window.setTimeout(() => {
+          shareLabel.textContent = defaultLabel;
+        }, 1800);
+      }
+    } catch {
+      /* Clipboard unavailable */
+    }
+  });
+</script>
