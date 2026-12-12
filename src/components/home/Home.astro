@@ -14,6 +14,7 @@ import Steps from '../ui/Steps.astro';
 import DataTable from '../ui/DataTable.astro';
 import FeatureGrid from '../ui/FeatureGrid.astro';
 import JsonLd from '../seo/JsonLd.astro';
+import AdBanner from '../ads/AdBanner.astro';
 
 import { home, pages } from '../../data/pages';
 import { SIMILAR_GAMES, getLocalizedGame } from '../../data/games';
@@ -180,6 +181,8 @@ const schema = [
       </div>
     </section>
 
+    <AdBanner variant="728x90" class="mt-8 mb-2" />
+
     <!-- Similar Games -->
     <section id="similar-games" class="mt-14 scroll-mt-24">
       <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
@@ -216,6 +219,8 @@ const schema = [
       </h2>
       <FeatureGrid items={content.features} />
     </section>
+
+    <AdBanner variant="300x250" class="mt-12" />
 
     <!-- How to start -->
     <section class="mt-14 grid gap-10 lg:grid-cols-[1fr_1fr] lg:items-start">

@@ -5,6 +5,7 @@ import Footer from '../layout/Footer.astro';
 import ExternalGamePlayer from './ExternalGamePlayer.astro';
 import GameCard from './GameCard.astro';
 import JsonLd from '../seo/JsonLd.astro';
+import AdBanner from '../ads/AdBanner.astro';
 import { SIMILAR_GAMES, getLocalizedGame, type GameEntry } from '../../data/games';
 import { SITE, absolute } from '../../config/site';
 import { useTranslations, localizedHref } from '../../i18n/utils';
@@ -73,6 +74,8 @@ const schema = {
 
     <ExternalGamePlayer game={game} />
 
+    <AdBanner variant="728x90" class="mt-8 mb-2" />
+
     <section class="mt-8 grid gap-6 lg:grid-cols-[1.35fr_1fr] lg:items-start">
       <article class="card p-6">
         <h2 class="font-display text-xl font-bold text-[var(--text-primary)]">
@@ -90,29 +93,33 @@ const schema = {
         </ul>
       </article>
 
-      <aside class="card p-6">
-        <h2 class="font-display text-xl font-bold text-[var(--text-primary)]">
-          {t('games.controlsTitle')}
-        </h2>
-        <div class="mt-4 grid gap-3">
-          {copy.controls.map((row) => (
-            <div class="rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)]/60 p-3.5">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <strong class="text-sm font-semibold text-[var(--text-primary)]">{row.player}</strong>
-                <span class="kbd">{row.keys}</span>
+      <div class="flex flex-col gap-6">
+        <aside class="card p-6">
+          <h2 class="font-display text-xl font-bold text-[var(--text-primary)]">
+            {t('games.controlsTitle')}
+          </h2>
+          <div class="mt-4 grid gap-3">
+            {copy.controls.map((row) => (
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)]/60 p-3.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <strong class="text-sm font-semibold text-[var(--text-primary)]">{row.player}</strong>
+                  <span class="kbd">{row.keys}</span>
+                </div>
+                <p class="mt-1.5 text-xs text-[var(--text-secondary)]">{row.action}</p>
               </div>
-              <p class="mt-1.5 text-xs text-[var(--text-secondary)]">{row.action}</p>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
 
-        <a
-          href={localizedHref(lang, '/')}
-          class="mt-5 inline-flex w-full items-center justify-center rounded-xl border border-[var(--color-accent-500)]/35 bg-[var(--color-accent-500)]/12 px-4 py-2.5 text-sm font-semibold text-[var(--color-accent-400)] transition-colors hover:bg-[var(--color-accent-500)]/20"
-        >
-          &larr; {t('games.backToMain')}
-        </a>
-      </aside>
+          <a
+            href={localizedHref(lang, '/')}
+            class="mt-5 inline-flex w-full items-center justify-center rounded-xl border border-[var(--color-accent-500)]/35 bg-[var(--color-accent-500)]/12 px-4 py-2.5 text-sm font-semibold text-[var(--color-accent-400)] transition-colors hover:bg-[var(--color-accent-500)]/20"
+          >
+            &larr; {t('games.backToMain')}
+          </a>
+        </aside>
+
+        <AdBanner variant="300x250" class="my-0" />
+      </div>
     </section>
 
     <section class="mt-14">

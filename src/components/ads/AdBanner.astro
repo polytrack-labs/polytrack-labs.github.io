@@ -1,0 +1,56 @@
+---
+/**
+ * AdBanner — renders a synchronous banner ad slot (728x90 leaderboard or 300x250 rectangle).
+ * Uses `is:inline` so Astro preserves execution order for `atOptions` and the external script.
+ */
+interface Props {
+  variant: '728x90' | '300x250';
+  class?: string;
+}
+
+const { variant, class: className = 'my-8' } = Astro.props;
+---
+
+<div class:list={['flex w-full justify-center', className]} aria-label="Advertisement">
+  <div
+    class="max-w-full overflow-x-auto rounded-xl border border-[var(--border)] bg-[var(--bg-secondary)]/60 p-2"
+  >
+    {
+      variant === '728x90' ? (
+        <div class="flex min-h-[90px] w-[728px] items-center justify-center">
+          <script is:inline>
+            atOptions = {
+              key: '0eb3c1ce2ce2152b73f2c032dbc111cf',
+              format: 'iframe',
+              height: 90,
+              width: 728,
+              params: {},
+            };
+          </script>
+          <script
+            is:inline
+            data-cfasync="false"
+            src="https://bauval.org/22/0eb3c1ce2ce2152b73f2c032dbc111cf"
+          />
+        </div>
+      ) : (
+        <div class="flex min-h-[250px] w-[300px] items-center justify-center">
+          <script is:inline>
+            atOptions = {
+              key: 'adf2264e093415a2c538a0923aeb1274',
+              format: 'iframe',
+              height: 250,
+              width: 300,
+              params: {},
+            };
+          </script>
+          <script
+            is:inline
+            data-cfasync="false"
+            src="https://bauval.org/22/adf2264e093415a2c538a0923aeb1274"
+          />
+        </div>
+      )
+    }
+  </div>
+</div>
