@@ -25,7 +25,7 @@ const copy = getLocalizedGame(game, lang);
     <iframe
       id="ext-game-iframe"
       src={game.embedUrl}
-      title={`${game.title} — Play Online`}
+      title={lang === 'es' ? `${game.title} — Jugar online` : `${game.title} — Play Online`}
       loading="eager"
       allow="autoplay; fullscreen; gamepad; clipboard-write"
       allowfullscreen

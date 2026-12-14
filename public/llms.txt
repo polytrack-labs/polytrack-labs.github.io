@@ -38,9 +38,20 @@ version 0.6.3 of the official web build as static files, plus written guides.
   [Editor de pistas](https://polytrack-labs.github.io/es/track-editor/) ·
   [Sin bloqueos](https://polytrack-labs.github.io/es/unblocked/)
 
+## Similar Browser Games
+
+- [Drift Hunters](https://polytrack-labs.github.io/games/drift-hunters/)
+- [Madalin Stunt Cars 2](https://polytrack-labs.github.io/games/madalin-stunt-cars-2/)
+- [Two Punk Racing 2](https://polytrack-labs.github.io/games/two-punk-racing-2/)
+- [Crazy Stunts 3D](https://polytrack-labs.github.io/games/crazy-stunts-3d/)
+- [Top Speed Racing 3D](https://polytrack-labs.github.io/games/top-speed-racing-3d/)
+- [Drift Boss](https://polytrack-labs.github.io/games/drift-boss/)
+- [Two Punk Racing](https://polytrack-labs.github.io/games/two-punk-racing/)
+- [Moto X3M](https://polytrack-labs.github.io/games/moto-x3m/)
+
 ## Facts
 
-- Game: PolyTrack 0.6.3, free, browser-based, WebGL.
+- Game: PolyTrack 0.6.3, free, lightweight HTML5/WebGL browser game.
 - Genres: racing, arcade, level editor.
 - Platforms: any modern browser including Chromebooks; touch controls on mobile.
-- Cost: free, no account, no advertising on this mirror.
+- Cost: free to play, no account or download required.

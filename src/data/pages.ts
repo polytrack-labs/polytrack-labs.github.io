@@ -84,14 +84,14 @@ export const home: Record<'en' | 'es', HomeContent> = {
     title: 'PolyTrack Online — Play the Free Low-Poly Racing Game',
     heading: 'PolyTrack Online',
     description:
-      'Play PolyTrack online for free in your browser. A low-poly 3D racing game with a full track editor, community tracks, ghost replays and leaderboards. No download, no login.',
+      'Play PolyTrack 0.6.3 online free in your browser — a lightweight 3D low-poly racing game with track editor, ghost replays & leaderboards. No download.',
     intro:
       'Build a track out of blocks, pick a car, and race the clock. PolyTrack is a browser-based 3D racing game with a level editor — it boots in seconds and needs nothing but a keyboard.',
     aboutHeading: 'What is PolyTrack?',
     about: [
       'PolyTrack is a free 3D racing game that runs entirely in the browser. Every track is assembled from plain blocks — walls, ramps, half-pipes and signs — so the game looks like a stack of plastic bricks and plays like an arcade racer. You drive a small car from a start line to a finish line, passing through checkpoints, and the clock decides how good you really are.',
       'What separates it from most browser racers is the built-in editor. The game ships with official tracks and community tracks, and it lets you build your own from scratch, test it instantly, and race against ghost replays of other players. If you have played TrackMania, the loop will feel familiar: learn a line, shave a tenth, repeat.',
-      'The version on this page is the official 0.6.3 web build, hosted directly on this site so that it loads fast and starts without an account.',
+      'The version on this page is the official PolyTrack 0.6.3 (v0.6.3) lightweight HTML5/WebGL browser build, hosted as a static GitHub Pages mirror so it loads fast and starts without an account.',
     ],
     featuresHeading: 'What you can do here',
     features: [
@@ -178,20 +178,25 @@ export const home: Record<'en' | 'es', HomeContent> = {
         answer:
           'Yes. The game supports multiplayer lobbies where one player hosts and the others join, plus per-track leaderboards and ghost replays if you would rather race the clock than race a person.',
       },
+      {
+        question: 'Which version of PolyTrack is hosted here?',
+        answer:
+          'This GitHub Pages mirror runs PolyTrack 0.6.3 (also searched as PolyTrack 6.3), the lightweight HTML5 and WebGL 3D browser build by Kodub. Because it is served as static files, it loads quickly without plugins or accounts.',
+      },
     ],
   },
   es: {
     title: 'PolyTrack Online — Juega gratis al juego de carreras low-poly',
     heading: 'PolyTrack Online',
     description:
-      'Juega PolyTrack online gratis en tu navegador. Un juego de carreras 3D low-poly con editor de pistas, pistas de la comunidad, repeticiones fantasma y clasificaciones. Sin descargas ni registro.',
+      'Juega PolyTrack 0.6.3 online gratis en tu navegador: juego de carreras 3D low-poly ligero con editor de pistas, fantasmas y rankings. Sin descargas.',
     intro:
       'Construye una pista con bloques, elige un coche y corre contra el cronómetro. PolyTrack es un juego de carreras 3D para navegador con editor de niveles: arranca en segundos y solo necesita un teclado.',
     aboutHeading: '¿Qué es PolyTrack?',
     about: [
       'PolyTrack es un juego de carreras 3D gratuito que se ejecuta por completo en el navegador. Cada pista se construye con bloques simples — muros, rampas, half-pipes y señales —, así que el juego parece una pila de piezas de plástico y se conduce como un arcade. Llevas un coche pequeño desde la salida hasta la meta, pasando por puntos de control, y el cronómetro decide lo bueno que eres de verdad.',
       'Lo que lo diferencia de la mayoría de los juegos de navegador es su editor integrado. El juego incluye pistas oficiales y pistas de la comunidad, y te deja crear las tuyas desde cero, probarlas al instante y competir contra las repeticiones fantasma de otros jugadores. Si has jugado a TrackMania, el bucle te resultará familiar: aprende la trazada, recorta una décima, repite.',
-      'La versión de esta página es la build web oficial 0.6.3, alojada directamente en este sitio para que cargue rápido y arranque sin cuenta.',
+      'La versión de esta página es la build web oficial PolyTrack 0.6.3 (HTML5/WebGL ligera), alojada como espejo estático en GitHub Pages para que cargue rápido y arranque sin cuenta.',
     ],
     featuresHeading: 'Qué puedes hacer aquí',
     features: [
@@ -278,6 +283,11 @@ export const home: Record<'en' | 'es', HomeContent> = {
         answer:
           'Sí. El juego admite partidas multijugador en las que un jugador hace de anfitrión y los demás se unen, además de clasificaciones por pista y repeticiones fantasma si prefieres correr contra el cronómetro.',
       },
+      {
+        question: '¿Qué versión de PolyTrack se aloja aquí?',
+        answer:
+          'Este espejo en GitHub Pages ejecuta PolyTrack 0.6.3, la versión web HTML5/WebGL ligera creada por Kodub. Al servirse como archivos estáticos, carga rápido sin complementos ni cuenta.',
+      },
     ],
   },
 };
@@ -286,10 +296,10 @@ export const pages: Record<'en' | 'es', PageContent[]> = {
   en: [
     {
       slug: 'how-to-play',
-      title: 'How to Play PolyTrack — Beginner’s Guide to Racing and Winning',
+      title: 'How to Play PolyTrack — Beginner’s Racing & Lap Time Guide',
       heading: 'How to Play PolyTrack',
       description:
-        'A complete beginner’s guide to PolyTrack: how the timer works, how checkpoints save you, how to read ghost replays, and the driving habits that cut seconds off every track.',
+        'Beginner’s guide to PolyTrack: how the timer and checkpoints work, reading ghost replays, and driving habits that cut seconds off every track.',
       intro:
         'PolyTrack looks simple until the first hairpin. This guide covers the rules of a run, the checkpoints that save you, and the driving habits that separate a clean lap from a scrappy one.',
       updated: '2026-11-07',
@@ -399,7 +409,7 @@ export const pages: Record<'en' | 'es', PageContent[]> = {
 
     {
       slug: 'controls',
-      title: 'PolyTrack Controls — Full Keyboard, Camera and Editor Key List',
+      title: 'PolyTrack Controls — Keyboard, Camera & Track Editor Keys',
       heading: 'PolyTrack Controls',
       description:
         'Every PolyTrack key binding on one page: driving, camera, checkpoints, pause, and the full list of track editor shortcuts, plus how to change them in settings.',
@@ -491,10 +501,10 @@ export const pages: Record<'en' | 'es', PageContent[]> = {
 
     {
       slug: 'track-editor',
-      title: 'PolyTrack Track Editor Guide — Build, Test and Share Custom Tracks',
+      title: 'PolyTrack Track Editor — Build, Test & Share Custom Tracks',
       heading: 'PolyTrack Track Editor',
       description:
-        'Learn the PolyTrack track editor: placing blocks, rotating and raising parts, adding checkpoints and a finish line, testing a track, and sharing it with the community.',
+        'Learn the PolyTrack track editor: placing blocks, rotating and raising parts, adding checkpoints and a finish line, testing and sharing custom tracks.',
       intro:
         'The editor is the reason people stay. It is a block-based 3D level builder, and once you understand height, rotation and checkpoints you can build a track worth racing in an afternoon.',
       updated: '2026-11-07',
@@ -593,7 +603,7 @@ export const pages: Record<'en' | 'es', PageContent[]> = {
 
     {
       slug: 'unblocked',
-      title: 'PolyTrack Unblocked — Play at School or Work Without Installing',
+      title: 'PolyTrack Unblocked — Play Free at School or Work Online',
       heading: 'PolyTrack Unblocked',
       description:
         'Why PolyTrack works on school and work networks, how to fix a game that will not load, and what to do when the domain itself is blocked.',
@@ -682,7 +692,7 @@ export const pages: Record<'en' | 'es', PageContent[]> = {
 
     {
       slug: 'about',
-      title: 'About PolyTrack Online — Who Made PolyTrack and What This Site Is',
+      title: 'About PolyTrack Online — Creator, Build v0.6.3 & Site Info',
       heading: 'About PolyTrack Online',
       description:
         'What this site is, who created PolyTrack, which version is hosted here, and how the game is served without ads, accounts or tracking.',
@@ -911,7 +921,7 @@ export const pages: Record<'en' | 'es', PageContent[]> = {
       title: 'Cómo jugar a PolyTrack — Guía para principiantes',
       heading: 'Cómo jugar a PolyTrack',
       description:
-        'Guía completa para empezar en PolyTrack: cómo funciona el cronómetro, cómo te salvan los puntos de control, cómo leer las repeticiones fantasma y qué hábitos recortan segundos.',
+        'Guía para empezar en PolyTrack: cómo funciona el cronómetro, los puntos de control, las repeticiones fantasma y cómo recortar segundos.',
       intro:
         'PolyTrack parece sencillo hasta la primera curva cerrada. Esta guía explica las reglas de una carrera, los puntos de control que te salvan y los hábitos que separan una vuelta limpia de una desastrosa.',
       updated: '2026-11-07',
@@ -1116,7 +1126,7 @@ export const pages: Record<'en' | 'es', PageContent[]> = {
       title: 'Editor de pistas de PolyTrack — Crear, probar y compartir pistas',
       heading: 'Editor de pistas de PolyTrack',
       description:
-        'Aprende a usar el editor de pistas de PolyTrack: colocar bloques, rotar y elevar piezas, añadir puntos de control y meta, probar la pista y compartirla con la comunidad.',
+        'Aprende a usar el editor de pistas de PolyTrack: colocar bloques, rotar y elevar piezas, añadir metas y compartir pistas con la comunidad.',
       intro:
         'El editor es la razón por la que la gente se queda. Es un constructor de niveles 3D por bloques, y cuando entiendes altura, rotación y puntos de control puedes montar una pista digna de correrse en una tarde.',
       updated: '2026-11-07',
@@ -1304,7 +1314,7 @@ export const pages: Record<'en' | 'es', PageContent[]> = {
 
     {
       slug: 'about',
-      title: 'Acerca de PolyTrack Online — Quién hizo PolyTrack y qué es este sitio',
+      title: 'Acerca de PolyTrack Online — Creador y versión v0.6.3',
       heading: 'Acerca de PolyTrack Online',
       description:
         'Qué es este sitio, quién creó PolyTrack, qué versión se aloja aquí y cómo se sirve el juego sin anuncios, cuentas ni rastreo.',

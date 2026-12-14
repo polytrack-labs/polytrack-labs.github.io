@@ -59,11 +59,12 @@ const defaultAlt = alternates.find((alt) => alt.lang === 'en') ?? alternates[0];
     <meta name="theme-color" content={SITE.themeColor} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
 
-    <link rel="canonical" href={canonical} />
-    {alternates.map((alt) => (
-      <link rel="alternate" hreflang={hreflangCode(alt.lang)} href={alt.url} />
-    ))}
-    <link rel="alternate" hreflang="x-default" href={defaultAlt.url} />
+    {!noindex && <link rel="canonical" href={canonical} />}
+    {!noindex &&
+      alternates.map((alt) => (
+        <link rel="alternate" hreflang={hreflangCode(alt.lang)} href={alt.url} />
+      ))}
+    {!noindex && <link rel="alternate" hreflang="x-default" href={defaultAlt.url} />}
 
     <!-- Icons -->
     <link rel="icon" type="image/svg+xml" href={absoluteAsset('/favicon.svg')} />
@@ -76,8 +77,8 @@ const defaultAlt = alternates.find((alt) => alt.lang === 'en') ?? alternates[0];
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
-    <meta property="og:image:width" content="1280" />
-    <meta property="og:image:height" content="720" />
+    {image === '/og-cover.jpg' && <meta property="og:image:width" content="1280" />}
+    {image === '/og-cover.jpg' && <meta property="og:image:height" content="720" />}
     <meta property="og:locale" content={lang === 'es' ? SITE.localeEs : SITE.locale} />
     {alternates
       .filter((alt) => alt.lang !== lang)
